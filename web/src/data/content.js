@@ -2,7 +2,7 @@ export const content = {
   ru: {
     personal: {
       name: "Моисей Василенко",
-      taglineBusiness: "Фулстек-разработчик и архитектор прикладных IT-решений для бизнеса",
+      taglineBusiness: "Разрабатываю веб-панели, сайты и Telegram-ботов",
       taglineSystems: "Senior Systems & Infrastructure Engineer (C/C++, Linux Kernel, AI-оркестрация)",
       status: "Доступен для контрактных проектов и системных задач",
       location: "Казахстан / Удаленно по всему миру",
@@ -28,7 +28,7 @@ export const content = {
     modes: {
       business: {
         label: "Для бизнеса и клиентов",
-        desc: "Что вы получите: Telegram-боты, Mini Apps, платформы под ключ и автоматизация",
+        desc: "Веб-панели, сайты, Telegram-боты и автоматизация",
       },
       systems: {
         label: "Для техлидов и инжиниринга",
@@ -38,9 +38,9 @@ export const content = {
     stats: {
       business: [
         { value: "5+ лет", label: "Инженерного опыта в IT" },
-        { value: "до 20x", label: "Ускорение рутинных операций клиентов" },
+        { value: "Панели", label: "Каталоги, контент и заявки" },
         { value: "Под ключ", label: "От архитектуры до деплоя на сервер" },
-        { value: "24/7", label: "Отказоустойчивость сервисов" },
+        { value: "Боты", label: "Интеграции и фоновые задачи" },
       ],
       systems: [
         { value: "C / C++", label: "Ядро Linux, драйверы, DPDK / VPP" },
@@ -59,12 +59,22 @@ export const content = {
     },
     projects: [
       {
+        id: "olgafashion",
+        title: "Olga Fashion",
+        subtitle: "Интернет-витрина и веб-панель владельца",
+        category: "web",
+        businessDesc: "Владелец может обновлять каталог, цены и фото, сохранять карточки в черновиках, публиковать, архивировать и восстанавливать их. О новых заявках сообщает Telegram-бот.",
+        systemsDesc: "FastAPI, PostgreSQL и общая модель черновиков, медиа и публикаций для веб-панели и бота. Уведомления идут через outbox, фоновые задачи отделены от витрины.",
+        tags: ["FastAPI", "PostgreSQL", "Web Admin", "Telegram"],
+        live: "https://olgafashion.com/",
+      },
+      {
         id: "tenders",
-        title: "Procurement AI Agent & Tender Helper",
-        subtitle: "Автономный оркестратор корпоративных закупок (Telegram, WhatsApp, AGY CLI)",
+        title: "Бот и панель для закупок",
+        subtitle: "От спецификации до сравнения предложений и учёта закупки",
         category: "ai",
-        businessDesc: "Интеллектуальный агент отдела закупок: принимает заявки в Telegram (текст, голос RU/KK, PDF/DOCX со спецификацией), сам находит поставщиков (2GIS, веб-поиск, реестры), запрашивает цены и наличие через WhatsApp и готовит сводный расчет маржинальности, НДС, логистики и HTML-отчет для руководителя.",
-        systemsDesc: "Telegram Ingress + PostgreSQL outbox/leases (SKIP LOCKED) + sandboxed AGY CLI (Google Antigravity) со строгой JSON Schema. Интеграция с WhatsApp (WAHA) через approval-gated шлюз: отправка сообщений поставщикам только после подтверждения пользователем с проверкой SHA-хеша payload. Транскрибация голоса AssemblyAI (RU/KK), Decimal-only математика.",
+        businessDesc: "Бот принимает заявки в Telegram из текста, голоса, PDF и DOCX, помогает найти поставщиков и собрать цены. В панели можно сравнить предложения, проверить логистику и итоговую стоимость, сформировать отчёт и зафиксировать закупку.",
+        systemsDesc: "Python, PostgreSQL, фоновые задачи и outbox. Пайплайн связывает ввод заявки, поиск поставщиков, согласование сообщений, ответы, расчёт и отчёт. Отправка запросов в WhatsApp управляется настройками и согласованием.",
         tags: ["AGY CLI (Gemini)", "Telegram Bot", "WhatsApp (WAHA)", "FastAPI / Python", "PostgreSQL", "AssemblyAI", "Approval Gates"],
         bot: "https://t.me/tender_search_helper_bot",
         botLabel: "@tender_search_helper_bot",
@@ -85,13 +95,13 @@ export const content = {
       },
       {
         id: "musikschule",
-        title: "Musikschule Bielefeld & AI Telegram CMS",
-        subtitle: "Европейская веб-платформа и автономный AI-редактор контента в Telegram",
+        title: "Musikschule Bielefeld",
+        subtitle: "Сайт, веб-панель и Telegram-редактор",
         category: "web",
-        businessDesc: "Веб-сервис для музыкальной академии в Германии с AI-админкой: администраторы и учителя обновляют сайт, расписание и публикуют фото прямо из Telegram голосовыми сообщениями без входа в классические CMS.",
-        systemsDesc: "React 19 + Vite + Tailwind frontend. В Telegram-боте развернут AI-агент на Google Antigravity (AGY CLI 1.2.7 с Gemini 3.8 Flash) и AssemblyAI universal-3-5-pro: парсинг голоса, поиск по кодовой базе, генерация WebP, выдача Git-diff на подтверждение и zero-downtime Docker deploy с HTTP origin верификацией по кнопке /confirm. Self-contact phone allowlist auth.",
-        tags: ["React 19", "Telegram AI CMS", "AGY CLI", "AssemblyAI", "Docker", "Nginx", "ACME / TLS"],
-        github: "https://github.com/mrMoses2000/Rudolf_music_site.git",
+        businessDesc: "Сотрудники школы редактируют страницы, меню, тарифы, фото и документы в веб-панели. Перед публикацией можно открыть предпросмотр, а после неё восстановить предыдущую версию. Текстовые и голосовые правки можно подготовить через Telegram.",
+        systemsDesc: "React и Vite, CMS API и версии контента в SQLite. Веб-панель и Telegram используют общий процесс публикации. Бот передаёт подготовленные правки на подтверждение, а CMS обновляет публичный контент без пересборки сайта.",
+        tags: ["React", "Web CMS", "SQLite", "Telegram", "Docker"],
+        github: "https://github.com/mrMoses2000/Rudolf_music_site/tree/codex/school-web-admin",
         live: "https://musikschule-cms-bielefeld.de/",
         bot: "https://t.me/music_site_admin_bot",
         botLabel: "@music_site_admin_bot",
@@ -106,7 +116,7 @@ export const content = {
         systemsDesc: "React + TypeScript веб-портал. Бэкенд администрирования: Telegram-бот и воркер на Python, PostgreSQL (durable queue/outbox), AssemblyAI (RU/KZ голос), Agy CLI. Встроен Telegram Mini App с проверкой подписи initData, RBAC и ролями городов/тренеров. Генерация галерей до 10 фото, автосоздание скриншотов перед публикацией и approval-gated атомарный Git-push.",
         tags: ["React", "Telegram Mini App", "Agy CLI", "PostgreSQL", "AssemblyAI RU/KZ", "RBAC"],
         github: "https://github.com/Sherzattv/floorball.kz",
-        live: "https://floorball.kz/",
+        live: "https://floorball-kz.netlify.app/",
         bot: "https://t.me/floorball_site_agent_bot",
         botLabel: "@floorball_site_agent_bot",
         botAccess: "Ролевой доступ (RBAC)",
@@ -132,17 +142,6 @@ export const content = {
         tags: ["React 19", "TypeScript", "Offline Simulator", "Gemini CLI", "Deterministic Engine", "Vitest"],
         github: "https://github.com/mrMoses2000/Classes",
         live: "https://constitutional-auckland-shape-west.trycloudflare.com/",
-      },
-      {
-        id: "theologyreader",
-        title: "Богословие Нового Завета (Томас Шрайнер)",
-        subtitle: "Двуязычный академический ридер, картотека цитат и аудиокнига",
-        category: "web",
-        businessDesc: "Двуязычный академический ридер для книги Томаса Шрайнера «Богословие Нового Завета» с картотекой ключевых мыслей, поиском цитат, сканами оригиналов и пайплайном синтеза аудиокниги.",
-        systemsDesc: "React 19 + TypeScript + Tailwind CSS, скрипты генерации артефактов ридера (generate-reader-artifacts), ingestion_service для OCR/TTS, строгий UI/UX по стандартам дизайн-систем, деплой на Netlify.",
-        tags: ["React 19", "TypeScript", "Tailwind CSS", "OCR / TTS", "Netlify", "Vite"],
-        github: "https://github.com/mrMoses2000/tr_and_site.git",
-        live: "https://harmonious-hotteok-0204c0.netlify.app/",
       },
       {
         id: "transcription",
@@ -190,17 +189,6 @@ export const content = {
         tags: ["Monorepo", "React 19", "Fastify 5", "SQLite", "TypeScript", "Bash Automation"],
         github: null,
         live: null,
-      },
-      {
-        id: "missionchurch",
-        title: "Миссия Церкви · Пульт докладчика",
-        subtitle: "Интерактивная веб-презентация проповеди и модуль профориентации",
-        category: "web",
-        businessDesc: "Интерактивная цифровая презентация доклада «Миссия Церкви сквозь века: шесть парадигм» со встроенным пультом докладчика и разделами профориентации.",
-        systemsDesc: "Быстрый статический интерфейс на React, оптимизированный под демонстрацию на больших экранах и проекторах, деплой на Netlify.",
-        tags: ["React", "Netlify", "UI/UX", "Interactive Presentation"],
-        github: null,
-        live: "https://mission-church-paradigms-kz.netlify.app/profession",
       },
     ],
     experience: [
@@ -340,7 +328,7 @@ export const content = {
   en: {
     personal: {
       name: "Moses Vasilenko",
-      taglineBusiness: "Full-Stack Engineer & Automation Architect for Businesses",
+      taglineBusiness: "I build web admin panels, websites and Telegram bots",
       taglineSystems: "Senior Systems & Infrastructure Engineer (C/C++, Linux Kernel, AI Orchestration)",
       status: "Available for contract engineering and systems projects",
       location: "Kazakhstan / Remote Worldwide",
@@ -366,7 +354,7 @@ export const content = {
     modes: {
       business: {
         label: "For Business & Clients",
-        desc: "What you get: Telegram bots, Mini Apps, end-to-end web platforms & automation",
+        desc: "Web admin panels, websites, Telegram bots and automation",
       },
       systems: {
         label: "For Tech Leads & Systems Teams",
@@ -376,9 +364,9 @@ export const content = {
     stats: {
       business: [
         { value: "5+ Years", label: "Engineering track record" },
-        { value: "Up to 20x", label: "Faster routine operations for clients" },
+        { value: "Web panels", label: "Catalogs, content and requests" },
         { value: "Turnkey", label: "From architecture to server deployment" },
-        { value: "24/7", label: "High-availability background services" },
+        { value: "Bots", label: "Integrations and background tasks" },
       ],
       systems: [
         { value: "C / C++", label: "Linux kernel, drivers, DPDK / VPP" },
@@ -397,12 +385,22 @@ export const content = {
     },
     projects: [
       {
+        id: "olgafashion",
+        title: "Olga Fashion",
+        subtitle: "Online storefront and owner dashboard",
+        category: "web",
+        businessDesc: "The owner can edit the catalog, prices and photos, save draft listings, publish them, archive them and restore them. A Telegram bot sends alerts for new inquiries.",
+        systemsDesc: "FastAPI and PostgreSQL with shared drafts, media and publishing for the web admin and bot. An outbox delivers notifications, with background tasks kept separate from the storefront.",
+        tags: ["FastAPI", "PostgreSQL", "Web Admin", "Telegram"],
+        live: "https://olgafashion.com/",
+      },
+      {
         id: "tenders",
-        title: "Procurement AI Agent & Tender Helper",
-        subtitle: "Autonomous B2B procurement & tender orchestrator (Telegram, WhatsApp, AGY CLI)",
+        title: "Procurement Bot & Dashboard",
+        subtitle: "From incoming specifications to price comparisons and purchase records",
         category: "ai",
-        businessDesc: "End-to-end intelligent procurement agent: ingests requisitions via Telegram (voice notes, text, PDF/DOCX specs), researches suppliers (2GIS, web search, registries), conducts availability/pricing inquiries via WhatsApp, and calculates landed cost, VAT, delivery, and margin into audit-ready HTML reports.",
-        systemsDesc: "Telegram Ingress + durable PostgreSQL outbox/leases (SKIP LOCKED) + sandboxed AGY CLI (Google Antigravity) with strict JSON Schema. WhatsApp (WAHA) boundary guarded by human-in-the-loop approval gates (immutable payload hash verification). AssemblyAI bilingual RU/KK voice transcription, fail-closed Decimal-only calculations.",
+        businessDesc: "A Telegram bot accepts text, voice notes, PDF and DOCX requests, helps find suppliers and collects prices. The dashboard compares quotes, checks delivery and total costs, generates reports and records purchases.",
+        systemsDesc: "Python, PostgreSQL, background jobs and a durable outbox. The workflow connects intake, supplier research, message approval, replies, calculations and reporting. WhatsApp outreach follows configured permissions and approval rules.",
         tags: ["AGY CLI (Gemini)", "Telegram Bot", "WhatsApp (WAHA)", "Python", "PostgreSQL", "AssemblyAI", "Approval Gates"],
         bot: "https://t.me/tender_search_helper_bot",
         botLabel: "@tender_search_helper_bot",
@@ -423,13 +421,13 @@ export const content = {
       },
       {
         id: "musikschule",
-        title: "Musikschule Bielefeld & AI Telegram CMS",
-        subtitle: "European web platform with autonomous AI-driven Telegram CMS",
+        title: "Musikschule Bielefeld",
+        subtitle: "Website, web admin panel and Telegram editor",
         category: "web",
-        businessDesc: "Web portal for a German music academy with an innovative conversational CMS: directors and teachers update course information, schedules, and publish event photos directly via voice or text messages in Telegram, completely bypassing traditional admin dashboards.",
-        systemsDesc: "React 19 + Vite + Tailwind frontend. Backend features an AI Telegram bot powered by Google Antigravity (AGY CLI 1.2.7 with Gemini 3.8 Flash) and AssemblyAI universal-3-5-pro. The agent parses voice notes, edits repository code, converts assets to WebP, generates a Git diff for admin approval, and executes zero-downtime Docker redeploys with HTTP origin verification upon /confirm. Enforces self-contact phone allowlist authorization.",
-        tags: ["React 19", "Telegram AI CMS", "AGY CLI", "AssemblyAI", "Docker", "Nginx", "ACME / TLS"],
-        github: "https://github.com/mrMoses2000/Rudolf_music_site.git",
+        businessDesc: "School staff can edit pages, menus, fees, photos and documents in the web panel, preview changes and restore an earlier published version. They can also prepare edits by text or voice in Telegram.",
+        systemsDesc: "React and Vite frontend, a CMS API and versioned content in SQLite. The web panel and Telegram share a publishing workflow. The bot prepares changes for approval, and the CMS updates public content without rebuilding the site.",
+        tags: ["React", "Web CMS", "SQLite", "Telegram", "Docker"],
+        github: "https://github.com/mrMoses2000/Rudolf_music_site/tree/codex/school-web-admin",
         live: "https://musikschule-cms-bielefeld.de/",
         bot: "https://t.me/music_site_admin_bot",
         botLabel: "@music_site_admin_bot",
@@ -444,7 +442,7 @@ export const content = {
         systemsDesc: "React + TypeScript web portal. Content ingestion backend: Python Telegram bot + background worker, PostgreSQL durable queue/outbox, AssemblyAI bilingual RU/KZ speech-to-text, Agy CLI. Integrated Telegram Mini App with initData signature verification, multi-tier RBAC for city coaches, news galleries up to 10 photos, automated multi-device screenshot preview, and approval-gated atomic Git push.",
         tags: ["React", "Telegram Mini App", "Agy CLI", "PostgreSQL", "AssemblyAI RU/KZ", "RBAC"],
         github: "https://github.com/Sherzattv/floorball.kz",
-        live: "https://floorball.kz/",
+        live: "https://floorball-kz.netlify.app/",
         bot: "https://t.me/floorball_site_agent_bot",
         botLabel: "@floorball_site_agent_bot",
         botAccess: "RBAC Protected",
@@ -470,17 +468,6 @@ export const content = {
         tags: ["React 19", "TypeScript", "Offline Simulator", "Gemini CLI", "Deterministic Engine", "Vitest"],
         github: "https://github.com/mrMoses2000/Classes",
         live: "https://constitutional-auckland-shape-west.trycloudflare.com/",
-      },
-      {
-        id: "theologyreader",
-        title: "New Testament Theology (Thomas Schreiner)",
-        subtitle: "Bilingual academic reader for Schreiner's work, quotes index & audiobook",
-        category: "web",
-        businessDesc: "Bilingual academic reader for Thomas R. Schreiner's \"New Testament Theology\" with a structured quotation database, original scans, and an automated TTS audiobook pipeline.",
-        systemsDesc: "React 19 + TypeScript + Tailwind CSS, automated content generation scripts (generate-reader-artifacts), ingestion service for OCR/TTS processing, reference-driven UI tokens, Netlify deployment.",
-        tags: ["React 19", "TypeScript", "Tailwind CSS", "OCR / TTS", "Netlify", "Vite"],
-        github: "https://github.com/mrMoses2000/tr_and_site.git",
-        live: "https://harmonious-hotteok-0204c0.netlify.app/",
       },
       {
         id: "transcription",
@@ -528,17 +515,6 @@ export const content = {
         tags: ["Monorepo", "React 19", "Fastify 5", "SQLite", "TypeScript", "Bash Automation"],
         github: null,
         live: null,
-      },
-      {
-        id: "missionchurch",
-        title: "Mission Church Paradigms",
-        subtitle: "Educational programs & vocational orientation portal",
-        category: "web",
-        businessDesc: "Information portal and vocational orientation modules for educational initiatives.",
-        systemsDesc: "Fast static delivery, mobile-first responsive design, registration and curriculum pathways.",
-        tags: ["React", "Netlify", "UI/UX", "Education"],
-        github: null,
-        live: "https://mission-church-paradigms-kz.netlify.app/profession",
       },
     ],
     experience: [

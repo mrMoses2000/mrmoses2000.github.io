@@ -42,6 +42,7 @@ export function App() {
 
   // Sync state to URL without reloading
   useEffect(() => {
+    document.documentElement.lang = lang
     const url = new URL(window.location.href)
     url.searchParams.set('lang', lang)
     url.searchParams.set('mode', mode)

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ExternalLink, Layers, Bot, Globe, Terminal, Send } from 'lucide-react'
 import { GithubIcon } from './Icons'
 
-export function Projects({ data, mode, lang }) {
+export function Projects({ data, mode, lang, title = data.sections.projects, intro }) {
   const [filter, setFilter] = useState('all')
   const isRu = lang === 'ru'
   const isBusiness = mode === 'business'
@@ -31,12 +31,12 @@ export function Projects({ data, mode, lang }) {
               {isRu ? "Портфолио & Реальные кейсы" : "Portfolio & Real Cases"}
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {data.sections.projects}
+              {title}
             </h2>
             <p className="text-sm text-zinc-400 mt-1">
-              {isBusiness
+              {intro ?? (isBusiness
                 ? (isRu ? "Фокус на окупаемости, удобстве клиентов и автоматизации рутины." : "Focus on ROI, user conversion, and business process automation.")
-                : (isRu ? "Фокус на архитектуре, очередях задач, базах данных и системных интерфейсах." : "Focus on system boundaries, async queues, databases, and low-level protocols.")}
+                : (isRu ? "Фокус на архитектуре, очередях задач, базах данных и системных интерфейсах." : "Focus on system boundaries, async queues, databases, and low-level protocols."))}
             </p>
           </div>
 

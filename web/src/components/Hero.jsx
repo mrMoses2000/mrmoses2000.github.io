@@ -39,8 +39,8 @@ export function Hero({ data, mode, lang }) {
                 <div>
                   <p className="font-normal">
                     {isRu 
-                      ? "Помогаю компаниям оцифровывать и ускорять процессы: разрабатываю сложные Telegram-боты с Mini Apps, высокопроизводительные веб-платформы и системы автоматизации. Заказчики получают готовый продукт под ключ — от архитектуры и баз данных до развертывания на защищенных серверах."
-                      : "I build end-to-end digital solutions for businesses: Telegram bots with integrated Mini Apps, high-converting web platforms, and workflow automation. You get a reliable turnkey product, from initial database architecture to production deployment on secure servers."}
+                      ? "Делаю веб-панели для управления каталогами, сайтом и заявками. Запускаю сайты и Telegram-ботов, связываю их с вашей системой, дорабатываю существующие панели и автоматизирую ручные операции. Берусь за отдельные задачи и проекты под ключ."
+                      : "I build web dashboards for managing catalogs, websites and customer requests. I launch websites and Telegram bots, integrate them with existing systems and improve the tools you already use. I take on both focused fixes and complete projects."}
                   </p>
                   <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400">
                     <div className="flex items-center gap-1.5">
@@ -49,7 +49,7 @@ export function Hero({ data, mode, lang }) {
                     </div>
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>{isRu ? "Прямой контакт с основателем без испорченного телефона" : "Direct engineer contact without agency layers"}</span>
+                      <span>{isRu ? "Отдельные улучшения и долгосрочная поддержка" : "Focused fixes and ongoing support"}</span>
                     </div>
                   </div>
                 </div>
