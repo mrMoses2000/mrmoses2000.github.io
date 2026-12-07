@@ -3,7 +3,7 @@ export const churchProjects = {
     {
       id: "bibleprojector",
       title: "Библия на проекторе",
-      businessDesc: "Оператор находит стих, выбирает перевод и отправляет текст на проектор. После первой загрузки поиск по Библии работает без интернета.",
+      businessDesc: "Сделал вместе с Шерзатом Турсуметовым. Оператор находит стих, выбирает перевод и отправляет текст на проектор. После первой загрузки поиск по Библии работает без интернета.",
       live: "https://bibleprojector.kz/",
       liveLabel: "Попробовать Библию на проекторе",
     },
@@ -34,7 +34,7 @@ export const churchProjects = {
     {
       id: "bibleprojector",
       title: "Bible Projector",
-      businessDesc: "The operator looks up a verse, picks a translation and sends it to the projector. After the first load, Bible search works offline.",
+      businessDesc: "I built this with Sherzat Tursumetov. The operator looks up a verse, picks a translation and sends it to the projector. After the first load, Bible search works offline.",
       live: "https://bibleprojector.kz/",
       liveLabel: "Try Bible Projector",
     },
